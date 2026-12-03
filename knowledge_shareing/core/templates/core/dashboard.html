@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Sharing Dashboard</title>
+</head>
+<body>
+    <h1>Knowledge Sharing Dashboard</h1>
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+        <a href="{% url 'create_knowledge' %}">Create New Knowledge</a>
+    {% else %}
+        <p>Please <a href="{% url 'admin:login' %}?next={% url 'dashboard' %}">login</a> to create knowledge.</p>
+    {% endif %}
+    <h2>All Knowledge</h2>
+    <ul>
+        {% for knowledge in knowledges %}
+            <li>
+                <h3>{{ knowledge.title }}</h3>
+                <p>{{ knowledge.content }}</p>
+                <small>By {{ knowledge.author.username }} on {{ knowledge.created_at }}</small>
+            </li>
+        {% empty %}
+            <li>No knowledge shared yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
